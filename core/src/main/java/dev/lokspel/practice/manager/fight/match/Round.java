@@ -85,16 +85,29 @@ public abstract class Round extends BukkitRunnable {
       matchFightPlayer.setKitChooserOrKit(
           match instanceof Team ? ((Team) match).getTeam(player) : TeamEnum.TEAM1);
 
-      Bukkit.getScheduler()
-          .runTaskLater(
-              AstralPractice.getInstance(),
-              () -> player.addPotionEffects(match.getLadder().getKitData().getEffects()),
-              2L);
+      applyKitEffectsLater(player);
     }
 
     this.showPlayersToEachOther();
 
     Bukkit.getPluginManager().callEvent(new MatchRoundStartEvent(this.match, this.roundNumber));
+  }
+
+  /**
+   * Applies the ladder kit effects after the inventory has been given, skipping players who are no
+   * longer part of the match by the time the delayed task runs.
+   */
+  public void applyKitEffectsLater(Player player) {
+    Bukkit.getScheduler()
+        .runTaskLater(
+            AstralPractice.getInstance(),
+            () -> {
+              if (!match.getPlayers().contains(player)) {
+                return;
+              }
+              player.addPotionEffects(match.getLadder().getKitData().getEffects());
+            },
+            2L);
   }
 
   public void endRound() {
