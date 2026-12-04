@@ -125,6 +125,7 @@ public class SpectateCommand implements CommandExecutor, TabCompleter {
       StringUtil.copyPartialMatches(args[0], arguments, completion);
     }
 
+    completion = new ArrayList<>(completion);
     Collections.sort(completion);
     return completion;
   }

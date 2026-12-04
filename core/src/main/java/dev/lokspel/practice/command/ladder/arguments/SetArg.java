@@ -46,6 +46,7 @@ public final class SetArg {
           };
     }
 
+    completion = new ArrayList<>(completion);
     Collections.sort(completion);
     return completion;
   }

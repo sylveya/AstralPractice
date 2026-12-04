@@ -256,6 +256,7 @@ public class NickCommand implements CommandExecutor, TabCompleter {
       org.bukkit.util.StringUtil.copyPartialMatches(args[1], arguments, completion);
     }
 
+    completion = new ArrayList<>(completion);
     Collections.sort(completion);
     return completion;
   }

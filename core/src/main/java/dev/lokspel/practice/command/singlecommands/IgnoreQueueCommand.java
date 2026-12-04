@@ -101,6 +101,7 @@ public class IgnoreQueueCommand implements CommandExecutor, TabExecutor {
       StringUtil.copyPartialMatches(args[0], arguments, completion);
     }
 
+    completion = new ArrayList<>(completion);
     Collections.sort(completion);
     return completion;
   }
