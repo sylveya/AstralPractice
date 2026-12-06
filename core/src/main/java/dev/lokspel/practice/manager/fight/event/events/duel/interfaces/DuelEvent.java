@@ -65,9 +65,30 @@ public abstract class DuelEvent extends Event {
   protected void startNextRound() {
     if (this.round != 0) {
       this.fightChange.rollback(
-          PermanentConfig.EVENT_ROLLBACK_MAX_CHECKS, PermanentConfig.EVENT_ROLLBACK_MAX_CHANGES);
+          PermanentConfig.EVENT_ROLLBACK_MAX_CHECKS,
+          PermanentConfig.EVENT_ROLLBACK_MAX_CHANGES,
+          this::continueOrEndEvent);
+      return;
     }
 
+    this.continueOrEndEvent();
+  }
+
+  private void continueOrEndEvent() {
+    if (this.status.equals(EventStatus.END)) {
+      return;
+    }
+
+    // Players who left while the map was restoring can leave fewer than two.
+    if (this.checkIfEnd()) {
+      this.endEvent();
+      return;
+    }
+
+    this.beginNextRound();
+  }
+
+  private void beginNextRound() {
     this.round++;
 
     this.getNextFights(
@@ -312,41 +333,34 @@ public abstract class DuelEvent extends Event {
     duelList.clear();
     Collections.shuffle(players);
 
-    Bukkit.getScheduler()
-        .runTaskAsynchronously(
-            AstralPractice.getInstance(),
-            () -> {
-              for (Player player : players) {
-                if (!isInFight(player)) {
-                  List<Player> notInFight = new ArrayList<>();
-                  for (Player enemy : players) {
-                    if (player != enemy && !isInFight(enemy)) {
-                      notInFight.add(enemy);
-                    }
-                  }
+    for (Player player : new ArrayList<>(players)) {
+      if (!isInFight(player)) {
+        List<Player> notInFight = new ArrayList<>();
+        for (Player enemy : players) {
+          if (player != enemy && !isInFight(enemy)) {
+            notInFight.add(enemy);
+          }
+        }
 
-                  if (notInFight.isEmpty()) {
-                    Bukkit.getScheduler()
-                        .runTask(AstralPractice.getInstance(), () -> callback.onNextFight(player));
-                    return;
-                  }
+        if (notInFight.isEmpty()) {
+          callback.onNextFight(player);
+          return;
+        }
 
-                  Player enemy = notInFight.get(random.nextInt(notInFight.size()));
+        Player enemy = notInFight.get(random.nextInt(notInFight.size()));
 
-                  List<Player> fightPlayers = new ArrayList<>();
-                  fightPlayers.add(player);
-                  fightPlayers.add(enemy);
+        List<Player> fightPlayers = new ArrayList<>();
+        fightPlayers.add(player);
+        fightPlayers.add(enemy);
 
-                  fights.add(new DuelFight(this, fightPlayers));
+        fights.add(new DuelFight(this, fightPlayers));
 
-                  duelList.put(player, enemy);
-                  duelList.put(enemy, player);
-                }
-              }
+        duelList.put(player, enemy);
+        duelList.put(enemy, player);
+      }
+    }
 
-              Bukkit.getScheduler()
-                  .runTask(AstralPractice.getInstance(), () -> callback.onNextFight(null));
-            });
+    callback.onNextFight(null);
   }
 
   @Override
