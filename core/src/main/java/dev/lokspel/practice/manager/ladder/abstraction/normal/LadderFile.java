@@ -373,9 +373,7 @@ public class LadderFile {
     if (kitData.getExtra() != null) {
       data.setExtra(ItemSerializationUtil.itemStackArrayToBase64(kitData.getExtra()));
     }
-    if (!kitData.getEffects().isEmpty()) {
-      data.setEffects(new ArrayList<>(kitData.getEffects()));
-    }
+    data.setEffects(kitData.getEffects().isEmpty() ? null : new ArrayList<>(kitData.getEffects()));
   }
 
   private void readKit(KitData kitData) {

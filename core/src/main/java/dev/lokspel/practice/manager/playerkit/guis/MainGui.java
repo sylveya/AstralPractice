@@ -2,8 +2,11 @@ package dev.lokspel.practice.manager.playerkit.guis;
 
 import dev.lokspel.practice.AstralPractice;
 import dev.lokspel.practice.config.PracticeConfig;
+import dev.lokspel.practice.manager.backend.BackendUtil;
 import dev.lokspel.practice.manager.fight.util.PlayerUtil;
+import dev.lokspel.practice.manager.gui.EffectEditorGui;
 import dev.lokspel.practice.manager.gui.Gui;
+import dev.lokspel.practice.manager.gui.GuiItem;
 import dev.lokspel.practice.manager.gui.GuiManager;
 import dev.lokspel.practice.manager.gui.GuiType;
 import dev.lokspel.practice.manager.gui.confirmgui.ConfirmGuiType;
@@ -17,6 +20,7 @@ import dev.lokspel.practice.manager.profile.Profile;
 import dev.lokspel.practice.manager.profile.ProfileManager;
 import dev.lokspel.practice.util.Common;
 import dev.lokspel.practice.util.InventoryUtil;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -30,6 +34,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
 
 public class MainGui extends Gui {
 
@@ -78,8 +83,23 @@ public class MainGui extends Gui {
                 inventory.setItem(entry.getKey(), entry.getValue().getForDisplay());
               }
 
+              inventory.setItem(16, effectsIcon());
               this.updatePlayers();
             });
+  }
+
+  private ItemStack effectsIcon() {
+    var config = PracticeConfig.playerKit().getGui().getMain().getIcons().getEffects();
+    List<PotionEffect> effects = customLadder.getKitData().getEffects();
+    GuiItem icon = BackendUtil.getGuiItem(config);
+    icon.setLore(
+        EffectEditorGui.effectLore(
+            icon.getLore(), config.getEffectFormat(), config.getNoEffects(), effects));
+
+    ItemStack item = icon.get();
+    EffectEditorGui.tint(
+        item, effects.isEmpty() ? null : effects.getFirst().getType().getColor(), false);
+    return item;
   }
 
   @Override
@@ -161,6 +181,9 @@ public class MainGui extends Gui {
         case 5:
           openConfirmGui(player, ConfirmGuiType.RESET_CUSTOM_KIT, this, this);
           break;
+        case 16:
+          new KitEffectsGui(customLadder, this).open(player);
+          break;
         case 7:
           if (!player.hasPermission("ap.playerkit.share")) {
             Common.sendMmMessage(
@@ -238,6 +261,7 @@ public class MainGui extends Gui {
   public void handleConfirm(Player player, ConfirmGuiType confirmGuiType) {
     if (confirmGuiType.equals(ConfirmGuiType.RESET_CUSTOM_KIT)) {
       kitItems.reset();
+      customLadder.getKitData().setEffects(new ArrayList<>());
       this.update();
     }
   }

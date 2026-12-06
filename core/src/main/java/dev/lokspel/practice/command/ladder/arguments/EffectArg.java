@@ -81,6 +81,11 @@ public final class EffectArg {
         .get(ladder)
         .get(GuiType.Ladder_Inventory)
         .update();
+    LadderSetupManager.getInstance()
+        .getLadderSetupGuis()
+        .get(ladder)
+        .get(GuiType.Ladder_Effects)
+        .update();
 
     Common.sendMmMessage(
         player,

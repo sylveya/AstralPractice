@@ -25,6 +25,10 @@ public class Guis {
   @JsonProperty("KIT-EDITOR")
   private KitEditor kitEditor = new KitEditor();
 
+  @Comment("%kit% displays the name of the ladder or the custom kit.")
+  @JsonProperty("EFFECT-EDITOR")
+  private EffectEditor effectEditor = new EffectEditor();
+
   @JsonProperty("STATISTICS")
   private Statistics statistics = new Statistics();
 
@@ -114,6 +118,48 @@ public class Guis {
 
       @JsonProperty("APPROVE")
       private ItemConfig approve = ItemConfig.of("LIME_STAINED_GLASS_PANE").name("<green>Approve");
+    }
+  }
+
+  @Getter
+  public static class EffectEditor {
+    @JsonProperty("TITLE")
+    private String title = "<dark_blue>%kit% <dark_gray>- Effects";
+
+    @JsonProperty("INFINITE")
+    private String infinite = "Whole match";
+
+    @JsonProperty("ICONS")
+    private Icons icons = new Icons();
+
+    @Getter
+    public static class Icons {
+      @JsonProperty("GO-BACK")
+      private ItemConfig goBack = ItemConfig.of("ARROW").name("<red>Go Back");
+
+      @JsonProperty("ACTIVE")
+      private ItemConfig active =
+          ItemConfig.of("POTION")
+              .name("<green><bold>%effect% %level%")
+              .lore(
+                  "<dark_gray>Active",
+                  "",
+                  " <gray>Level: <white>%level%",
+                  " <gray>Duration: <white>%time%",
+                  "",
+                  "<yellow>Left-click <dark_gray>» <gray>raise the level",
+                  "<yellow>Right-click <dark_gray>» <gray>lower it, removes at I",
+                  "<yellow>Shift-left <dark_gray>» <gray>+30 seconds",
+                  "<yellow>Shift-right <dark_gray>» <gray>-30 seconds");
+
+      @JsonProperty("INACTIVE")
+      private ItemConfig inactive =
+          ItemConfig.of("GLASS_BOTTLE")
+              .name("<gray>%effect%")
+              .lore(
+                  "<dark_gray>Not set",
+                  "",
+                  "<yellow>Left-click <dark_gray>» <gray>add it for the whole match");
     }
   }
 

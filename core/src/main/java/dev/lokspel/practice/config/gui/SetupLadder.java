@@ -268,37 +268,31 @@ public class SetupLadder {
         @Getter
         public static class HasEffect extends ItemConfig {
           @JsonProperty("EFFECT-FORMAT")
-          private String effectFormat = "<light_purple>%name% %amplifier% <gray>for %time%";
-
-          @JsonProperty("DAMAGE")
-          private int damage = 8233;
+          private String effectFormat =
+              " <dark_gray>▪ <light_purple>%name% %amplifier% <dark_gray>(<gray>%time%<dark_gray>)";
 
           {
             material("POTION");
-            name("<dark_purple>Effects");
+            name("<light_purple><bold>Effects");
             lore(
-                "<dark_gray><st>------------------------",
-                "<red><bold>Note: <gray>You can set the effects by using",
-                "<gray>the <gray><bold>/ladder seteffects %ladder% <gray>command.",
+                "<gray>Players get these effects",
+                "<gray>when the kit is loaded:",
                 "",
-                "<green>Currently set effects:",
                 "%effects%",
-                "<dark_gray><st>------------------------");
+                "",
+                "<yellow>Click <dark_gray>» <gray>edit the effects");
           }
         }
 
         @Getter
         public static class NoEffect extends ItemConfig {
-          @JsonProperty("DAMAGE")
-          private int damage = 8233;
-
           {
-            material("POTION");
-            name("<dark_purple>Effects");
+            material("GLASS_BOTTLE");
+            name("<light_purple><bold>Effects");
             lore(
-                "<dark_gray><st>------------------------",
-                "<gray>This ladder has no effects.",
-                "<dark_gray><st>------------------------");
+                "<gray>This kit has no effects.",
+                "",
+                "<yellow>Click <dark_gray>» <gray>add effects");
           }
         }
       }

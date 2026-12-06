@@ -200,6 +200,7 @@ public class GuiItem {
       itemStack.setItemMeta(itemMeta);
     }
 
+    ItemCreateUtil.hidePotionContents(itemStack);
     return itemStack;
   }
 
