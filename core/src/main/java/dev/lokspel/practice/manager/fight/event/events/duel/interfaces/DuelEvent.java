@@ -63,6 +63,10 @@ public abstract class DuelEvent extends Event {
   }
 
   protected void startNextRound() {
+    // A round can end before its duration expires. Stop the leftover timer so the next round
+    // starts with a fresh countdown instead of inheriting the remaining seconds.
+    this.getDurationRunnable().cancel();
+
     if (this.round != 0) {
       this.fightChange.rollback(
           PermanentConfig.EVENT_ROLLBACK_MAX_CHECKS,
