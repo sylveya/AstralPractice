@@ -25,5 +25,5 @@ anvil {
         }
     }
     artifact("plugin-under-test", tasks.named("shadowJar"))
-    artifact("packetevents", "maven.modrinth:packetevents:2.14.0+spigot")
+    artifact("packetevents", "maven.modrinth:packetevents:2.15.1+spigot")
 }

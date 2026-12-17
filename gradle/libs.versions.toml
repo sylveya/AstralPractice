@@ -14,7 +14,7 @@ lombok = "1.18.48"
 paper = "26.2.build.129-stable"
 
 # dependencies
-packetevents = "2.14.0"
+packetevents = "2.15.1"
 placeholderapi = "2.12.3"
 tab-api = "6.1.2"
 fastasyncworldedit = "2.15.3"
@@ -26,7 +26,7 @@ faststats = "0.30.2"
 gson = "2.14.0"
 hikaricp = "7.1.0"
 mariadb = "3.5.10"
-scoreboard-library = "2.8.3"
+scoreboard-library = "2.8.4"
 
 # testing
 junit = "6.1.3"
