@@ -203,7 +203,7 @@ public final class AstralPractice extends JavaPlugin {
     faststatsMetrics.ready();
 
     if (VersionChecker.getBukkitVersion() == null) {
-      Common.sendConsoleMmMessage("<red>Unsupported server version! Please use 1.21.x - 26.3");
+      Common.sendConsoleMmMessage("<red>Unsupported server version! Please use 1.21.x - 26.4");
       Bukkit.getPluginManager().disablePlugin(this);
       return;
     }

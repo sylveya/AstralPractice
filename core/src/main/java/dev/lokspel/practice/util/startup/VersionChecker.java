@@ -45,10 +45,12 @@ public final class VersionChecker {
         bukkitVersion = BukkitVersion.v_26_2_R1;
       } else if (mcVersion.equals("26.3") || mcVersion.startsWith("26.3.")) {
         bukkitVersion = BukkitVersion.v_26_3_R1;
+      } else if (mcVersion.equals("26.4") || mcVersion.startsWith("26.4.")) {
+        bukkitVersion = BukkitVersion.v_26_4_R1;
       } else {
         AstralPractice.getInstance()
             .getLogger()
-            .warning("Could not extract MC version from: " + versionString);
+            .warning("Unsupported MC version: " + mcVersion + " (" + versionString + ")");
       }
 
       return bukkitVersion;
@@ -74,6 +76,7 @@ public final class VersionChecker {
     v1_21_R3,
     v_26_1_R1,
     v_26_2_R1,
-    v_26_3_R1
+    v_26_3_R1,
+    v_26_4_R1
   }
 }
