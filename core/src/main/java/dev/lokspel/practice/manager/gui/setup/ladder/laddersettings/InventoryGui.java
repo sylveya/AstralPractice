@@ -2,6 +2,7 @@ package dev.lokspel.practice.manager.gui.setup.ladder.laddersettings;
 
 import dev.lokspel.practice.config.PracticeConfig;
 import dev.lokspel.practice.manager.backend.BackendUtil;
+import dev.lokspel.practice.manager.gui.EffectEditorGui;
 import dev.lokspel.practice.manager.gui.Gui;
 import dev.lokspel.practice.manager.gui.GuiItem;
 import dev.lokspel.practice.manager.gui.GuiManager;
@@ -11,13 +12,11 @@ import dev.lokspel.practice.manager.ladder.LadderManager;
 import dev.lokspel.practice.manager.ladder.abstraction.normal.NormalLadder;
 import dev.lokspel.practice.util.Common;
 import dev.lokspel.practice.util.InventoryUtil;
-import dev.lokspel.practice.util.TimeUtil;
 import dev.lokspel.practice.util.kit.KitData;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import lombok.Getter;
-import org.apache.commons.lang3.StringUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -136,6 +135,13 @@ public class InventoryGui extends Gui {
               .get(GuiType.Ladder_CustomKitExtra_unRanked)
               .open(player);
         }
+        if (slot == 48) {
+          LadderSetupManager.getInstance()
+              .getLadderSetupGuis()
+              .get(ladder)
+              .get(GuiType.Ladder_Effects)
+              .open(player);
+        }
       } else {
         if (!ladder.isEnabled()) {
           if (click.equals(ClickType.LEFT) || click.equals(ClickType.RIGHT)) {
@@ -240,38 +246,24 @@ public class InventoryGui extends Gui {
                       .getHasEffect())
               .replace("%ladder%", ladder.getName());
 
-      List<String> effectStrings = new ArrayList<>();
-      for (PotionEffect potionEffect : effects) {
-        effectStrings.add(
-            PracticeConfig.guis()
-                .getGuis()
-                .getSetup()
-                .getLadder()
-                .getInventory()
-                .getIcons()
-                .getEffects()
-                .getHasEffect()
-                .getEffectFormat()
-                .replace(
-                    "%name%",
-                    StringUtils.capitalize(
-                        potionEffect.getType().getKey().getKey().replace("_", " ").toLowerCase()))
-                .replace("%amplifier%", String.valueOf(potionEffect.getAmplifier() + 1))
-                .replace(
-                    "%time%", TimeUtil.formatDuration((potionEffect.getDuration() / 20) * 1000L)));
-      }
+      guiItem.setLore(
+          EffectEditorGui.effectLore(
+              guiItem.getLore(),
+              PracticeConfig.guis()
+                  .getGuis()
+                  .getSetup()
+                  .getLadder()
+                  .getInventory()
+                  .getIcons()
+                  .getEffects()
+                  .getHasEffect()
+                  .getEffectFormat(),
+              null,
+              effects));
 
-      List<String> lore = new ArrayList<>();
-      for (String line : guiItem.getLore()) {
-        if (line.contains("%effects%")) {
-          lore.addAll(effectStrings);
-        } else {
-          lore.add(line);
-        }
-      }
-
-      guiItem.setLore(lore);
-      return guiItem.get();
+      ItemStack item = guiItem.get();
+      EffectEditorGui.tint(item, effects.getFirst().getType().getColor(), false);
+      return item;
     } else {
       return BackendUtil.getGuiItem(
               PracticeConfig.guis()

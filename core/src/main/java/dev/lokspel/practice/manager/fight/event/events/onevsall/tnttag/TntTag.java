@@ -150,9 +150,8 @@ public class TntTag extends Event {
     if (teleport) {
       for (Player player : players) {
         this.teleportPlayer(player);
+        // loadInv resets the player, disables flight, and applies the round's potion effects.
         this.loadInv(player);
-        // Disable flying to prevent players from using lobby flight settings during events
-        PlayerUtil.setFightPlayer(player);
       }
     }
 

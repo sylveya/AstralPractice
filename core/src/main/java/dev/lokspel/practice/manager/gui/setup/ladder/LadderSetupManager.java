@@ -7,6 +7,7 @@ import dev.lokspel.practice.manager.gui.GuiType;
 import dev.lokspel.practice.manager.gui.setup.ladder.laddersettings.CustomKitGui;
 import dev.lokspel.practice.manager.gui.setup.ladder.laddersettings.DestroyableBlocksGui;
 import dev.lokspel.practice.manager.gui.setup.ladder.laddersettings.InventoryGui;
+import dev.lokspel.practice.manager.gui.setup.ladder.laddersettings.LadderEffectsGui;
 import dev.lokspel.practice.manager.gui.setup.ladder.laddersettings.LadderMainGui;
 import dev.lokspel.practice.manager.gui.setup.ladder.laddersettings.MatchTypeGui;
 import dev.lokspel.practice.manager.gui.setup.ladder.laddersettings.SkyWarsLootGui;
@@ -46,6 +47,7 @@ public class LadderSetupManager implements Listener {
 
     guis.put(GuiType.Ladder_Main, new LadderMainGui(ladder));
     guis.put(GuiType.Ladder_Inventory, new InventoryGui(ladder));
+    guis.put(GuiType.Ladder_Effects, new LadderEffectsGui(ladder));
     guis.put(GuiType.Ladder_CustomKitExtra_unRanked, new CustomKitGui(ladder, false));
     guis.put(GuiType.Ladder_CustomKitExtra_Ranked, new CustomKitGui(ladder, true));
     guis.put(GuiType.Ladder_Settings, new SettingsGui(ladder));

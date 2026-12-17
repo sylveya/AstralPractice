@@ -61,9 +61,7 @@ public class KitFileData {
     if (kitData.getExtra() != null) {
       extra = ItemSerializationUtil.itemStackArrayToBase64(kitData.getExtra());
     }
-    if (!kitData.getEffects().isEmpty()) {
-      effects = new ArrayList<>(kitData.getEffects());
-    }
+    effects = kitData.getEffects().isEmpty() ? null : new ArrayList<>(kitData.getEffects());
   }
 
   /**

@@ -118,6 +118,7 @@ public class TempKillPlayer extends BukkitRunnable {
     match.teleportPlayer(player);
     dev.lokspel.practice.util.playerutil.PlayerUtil.setFightPlayer(player, match.getLadder());
     match.getMatchPlayers().get(player).setKitChooserOrKit(playerTeam);
+    round.applyKitEffectsLater(player);
   }
 
   @Override

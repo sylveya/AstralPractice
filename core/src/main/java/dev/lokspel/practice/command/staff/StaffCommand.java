@@ -82,6 +82,7 @@ public class StaffCommand implements CommandExecutor, TabCompleter {
           };
     }
 
+    completion = new ArrayList<>(completion);
     Collections.sort(completion);
     return completion;
   }

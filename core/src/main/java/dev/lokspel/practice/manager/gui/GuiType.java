@@ -6,6 +6,7 @@ public enum GuiType {
   Ladder_Summary,
   Ladder_Main,
   Ladder_Inventory,
+  Ladder_Effects,
   Ladder_CustomKitExtra_unRanked,
   Ladder_CustomKitExtra_Ranked,
   Ladder_Settings,
@@ -81,6 +82,7 @@ public enum GuiType {
   PlayerCustom_ChangeCustomAmount,
   PlayerCustom_Enchant,
   PlayerCustom_Setting,
+  PlayerCustom_Effects,
 
   CustomLadder_Selector,
   CustomLadder_Summary,

@@ -256,13 +256,19 @@ public class FfaListener implements Listener {
 
   @EventHandler
   public void onPlayerTeleport(PlayerTeleportEvent e) {
-    Ffa ffa = FfaManager.getInstance().getFfaByPlayer(e.getPlayer());
+    Player player = e.getPlayer();
+    Ffa ffa = FfaManager.getInstance().getFfaByPlayer(player);
     if (ffa == null) {
       return;
     }
 
     if (!ffa.getArena().getCuboid().contains(e.getTo())) {
-      e.setCancelled(true);
+      // Leave the FFA instead of cancelling the teleport.
+      if (ffa.isFfaLeaveBlocked() && ffa.isFfaInCombat(player)) {
+        e.setCancelled(true);
+        return;
+      }
+      ffa.removePlayer(player);
     }
   }
 
@@ -510,6 +516,12 @@ public class FfaListener implements Listener {
 
     // Prevent picking up items (e.g. arrows) that have been hidden from this player
     if (!AstralPractice.getEntityHider().canSee(player, e.getItem())) {
+      e.setCancelled(true);
+      return;
+    }
+
+    NormalLadder ladder = ffa.getPlayers().get(player);
+    if (ladder != null && !ladder.isItemPickup() && e.getItem().getThrower() == null) {
       e.setCancelled(true);
       return;
     }

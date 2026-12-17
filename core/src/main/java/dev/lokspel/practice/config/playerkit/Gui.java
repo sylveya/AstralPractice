@@ -57,6 +57,31 @@ public class Gui {
       @JsonProperty("SHARE-KIT")
       private ItemConfig shareKit = ItemConfig.of("OAK_SIGN").name("<aqua>Share Kit");
 
+      @JsonProperty("EFFECTS")
+      private Effects effects = new Effects();
+
+      @Getter
+      public static class Effects extends ItemConfig {
+        @JsonProperty("EFFECT-FORMAT")
+        private String effectFormat =
+            " <dark_gray>▪ <light_purple>%name% %amplifier% <dark_gray>(<gray>%time%<dark_gray>)";
+
+        @JsonProperty("NO-EFFECTS")
+        private String noEffects = " <dark_gray>▪ <gray>None";
+
+        {
+          material("POTION");
+          name("<light_purple><bold>Effects");
+          lore(
+              "<gray>Players get these effects",
+              "<gray>with this kit:",
+              "",
+              "%effects%",
+              "",
+              "<yellow>Click <dark_gray>» <gray>edit the effects");
+        }
+      }
+
       @JsonProperty("KIT-SLOT-PLACEHOLDERS")
       private KitSlotPlaceholders kitSlotPlaceholders = new KitSlotPlaceholders();
 

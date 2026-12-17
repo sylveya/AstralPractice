@@ -152,6 +152,32 @@ public abstract class NormalArena extends BasicArena implements DisplayName {
     }
   }
 
+  @Override
+  public boolean isWorldLoaded() {
+    if (!super.isWorldLoaded()) {
+      return false;
+    }
+    if (!isWorldLoaded(bedLoc1)) {
+      return false;
+    }
+    if (!isWorldLoaded(bedLoc2)) {
+      return false;
+    }
+    if (portalLoc1 != null && !isWorldLoaded(portalLoc1.getCenter())) {
+      return false;
+    }
+    if (portalLoc2 != null && !isWorldLoaded(portalLoc2.getCenter())) {
+      return false;
+    }
+    if (!isWorldLoaded(partyFfaCenter)) {
+      return false;
+    }
+    if (!isWorldLoaded(spectatorPosition)) {
+      return false;
+    }
+    return true;
+  }
+
   public List<PortalLocation> getPortalLocations() {
     final List<PortalLocation> portalLocations = new ArrayList<>();
     portalLocations.add(portalLoc1);

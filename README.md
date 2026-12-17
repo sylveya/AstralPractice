@@ -3,7 +3,7 @@
 ---
 
 <div align="center">
-  <a href="https://discord.gg/vpDDPVnqPG" target="_blank"><img alt="Discord" src="https://img.shields.io/badge/Discord-100000?style=for-the-badge&logo=Discord&logoColor=white&labelColor=7289da&color=7289da"/></a>&nbsp;
+  <a href="https://discord.gg/fVUJMJykaF" target="_blank"><img alt="Discord" src="https://img.shields.io/badge/Discord-100000?style=for-the-badge&logo=Discord&logoColor=white&labelColor=7289da&color=7289da"/></a>&nbsp;
   <a href="https://hangar.papermc.io/Sylveya/AstralPractice" target="_blank"><img alt="Hangar" src="https://img.shields.io/badge/Hangar-100000?style=for-the-badge&logo=hangar&logoColor=white&labelColor=7289da&color=7289da"/></a>
 </div>
 
